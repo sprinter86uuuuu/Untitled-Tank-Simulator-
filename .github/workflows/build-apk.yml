@@ -4,13 +4,21 @@ on:
   push:
     branches: [ main ]
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - name: Download Repo (SHA-256 Safe)
         run: |
-          curl -fL "https://github.com{{ github.repository }}/archive/refs/heads/main.tar.gz" | tar -xz --strip-components=1
+          OWNER="sprinter86uuuuu"
+          REPO="Untitled-Tank-Simulator-"
+          HOST="github.com"
+          curl -fL "https://${HOST}/${OWNER}/${REPO}/archive/refs/heads/main.tar.gz" -o repo.tar.gz
+          tar -xzf repo.tar.gz --strip-components=1
+          rm repo.tar.gz
 
       - uses: actions/setup-node@v4
         with:
