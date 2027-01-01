@@ -9,6 +9,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
@@ -19,10 +21,10 @@ jobs:
       - name: Build APK
         run: |
           npm install
-          npx cap init "TankSimulator" "com.sprinter86.tanksimulator" --web-dir=www
+          printf '{"appId":"com.sprinter86.tanksimulator","appName":"TankSimulator","webDir":"www"}\n' > capacitor.config.json
           npx cap add android
-          npx cap sync
-          cd android && ./gradlew assembleDebug
+          npx cap sync android
+          cd android && chmod +x gradlew && ./gradlew assembleDebug
       - name: Upload APK
         uses: softprops/action-gh-release@v2
         with:
