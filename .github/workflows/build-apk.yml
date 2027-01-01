@@ -10,7 +10,7 @@ jobs:
     steps:
       - name: Download Repo (SHA-256 Safe)
         run: |
-          curl -L https://github.com{{ github.repository }}/archive/refs/heads/main.tar.gz | tar -xz --strip-components=1
+          curl -fL "https://github.com{{ github.repository }}/archive/refs/heads/main.tar.gz" | tar -xz --strip-components=1
 
       - uses: actions/setup-node@v4
         with:
